@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cordelia · Restaurante Café · Minatitlán</title>
+  <meta name="description" content="Cordelia — Restaurante Café en Minatitlán, Ver. Abierto de martes a domingo, 8am – 10pm. Reservaciones por WhatsApp.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       0. TOKENS · CORDELIA PALETTE
+       ============================================================ */
+    :root {
+      --brick-rust:    #7B2A26;
+      --olive-moss:    #525C44;
+      --soft-taupe:    #A39384;
+      --linen-cream:   #E4DFD3;
+
+      --bg-body:       var(--linen-cream);
+      --text-dark:     #2F2A22;
+      --text-soft:     #5A4F44;
+      --border-light:  rgba(123, 42, 38, 0.12);
+      --shadow-glass:  0 12px 32px rgba(0,0,0,0.06);
+
+      --display:       "Fraunces", ui-serif, Georgia, serif;
+      --body:          "Manrope", ui-sans-serif, system-ui, sans-serif;
+      --container:     1240px;
+      --radius-glass:  100px;
+      --ease:          cubic-bezier(.22,.68,0,1);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      background: var(--bg-body);
+      color: var(--text-dark);
+      font-family: var(--body);
+      font-size:16px;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+    }
+    img { max-width:100%; display:block; }
+    a { color:inherit; text-decoration:none; }
+    ul { list-style:none; padding:0; }
+    button { font-family:inherit; cursor:pointer; border:none; background:none; }
+    h1,h2,h3,h4 { margin:0; font-family:var(--display); font-weight:500; color:var(--text-dark); }
+    p { margin:0; }
+
+    .container { max-width:var(--container); margin-inline:auto; padding-inline:clamp(1.25rem,4vw,3rem); }
+
+    /* ----- GLASS / FROSTED BUTTONS (every single button) ----- */
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.6rem;
+      padding:.9rem 2rem;
+      font-family:var(--body);
+      font-weight:700;
+      font-size:.85rem;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      border-radius:var(--radius-glass);
+      border:1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.3);
+      color: var(--text-dark);
+      transition: all .3s var(--ease);
+      white-space:nowrap;
+    }
+    .btn:hover {
+      background: rgba(123, 42, 38, 0.18);
+      backdrop-filter: blur(10px);
+      border-color: rgba(123, 42, 38, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .btn-primary {
+      background: rgba(123, 42, 38, 0.7);
+      backdrop-filter: blur(8px);
+      border-color: rgba(255,255,255,0.2);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(123, 42, 38, 0.15);
+    }
+    .btn-primary:hover {
+      background: rgba(123, 42, 38, 0.85);
+      border-color: rgba(255,255,255,0.3);
+      color: #fff;
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(4px);
+      border-color: rgba(123, 42, 38, 0.3);
+      color: var(--text-dark);
+    }
+    .btn-outline:hover {
+      background: rgba(123, 42, 38, 0.12);
+      border-color: var(--brick-rust);
+    }
+    .btn-dark {
+      background: rgba(44, 40, 34, 0.6);
+      backdrop-filter: blur(6px);
+      border-color: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+    .btn-dark:hover {
+      background: rgba(44, 40, 34, 0.8);
+    }
+    .btn-facebook {
+      background: rgba(24, 119, 242, 0.55);
+      backdrop-filter: blur(6px);
+      border-color: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+    .btn-facebook:hover {
+      background: rgba(24, 119, 242, 0.75);
+    }
+
+    .eyebrow {
+      display:inline-flex;
+      align-items:center;
+      gap:.6rem;
+      font-family:var(--body);
+      font-weight:700;
+      font-size:.7rem;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      color: var(--brick-rust);
+    }
+    .eyebrow::before {
+      content:"";
+      width:24px;
+      height:1.5px;
+      background: var(--brick-rust);
+    }
+
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+    .reveal.in-view { opacity:1; transform:translateY(0); }
+
+    /* ===== NAV ===== */
+    .nav {
+      position:fixed; inset:0 0 auto 0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:1.2rem clamp(1.25rem,4vw,3rem);
+      transition:background .4s var(--ease), box-shadow .4s var(--ease);
+      background: transparent;
+    }
+    .nav.scrolled {
+      background: rgba(228, 223, 211, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 var(--border-light);
+    }
+    .nav-logo {
+      display:flex;
+      align-items:center;
+      gap:.7rem;
+      color: var(--text-dark);
+    }
+    .nav-logo .mark {
+      width:40px; height:40px;
+      border-radius:50%;
+      border:1.6px solid var(--brick-rust);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:var(--display);
+      font-weight:600;
+      font-size:1.2rem;
+      color: var(--brick-rust);
+    }
+    .nav-logo .word {
+      font-family:var(--body);
+      font-weight:800;
+      font-size:1rem;
+      letter-spacing:.1em;
+    }
+    .nav-logo .word small {
+      display:block;
+      font-weight:500;
+      font-size:.5rem;
+      letter-spacing:.2em;
+      opacity:.7;
+      margin-top:.1rem;
+    }
+
+    .nav-links { display:flex; align-items:center; gap:2rem; }
+    .nav-links a {
+      font-size:.75rem;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+      position:relative;
+      padding-bottom:3px;
+      color: var(--text-dark);
+    }
+    .nav-links a::after {
+      content:""; position:absolute; left:0; right:0; bottom:0; height:1.5px;
+      background: var(--brick-rust);
+      transform:scaleX(0); transform-origin:right;
+      transition:transform .35s var(--ease);
+    }
+    .nav-links a:hover::after { transform:scaleX(1); transform-origin:left; }
+
+    .nav-cta { display:flex; align-items:center; gap:1rem; }
+    .nav-burger { display:none; color:var(--text-dark); padding:.2rem; }
+
+    @media (max-width:960px) {
+      .nav-links { display:none; }
+      .nav-cta .btn-primary { display:none; }
+      .nav-burger { display:flex; }
+    }
+
+    .mobile-menu {
+      position:fixed; inset:0; z-index:150;
+      background: rgba(82, 92, 68, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: #fff;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:2.4rem;
+      transform:translateY(-100%);
+      transition:transform .55s var(--ease);
+    }
+    .mobile-menu.open { transform:translateY(0); }
+    .mobile-menu a {
+      font-family:var(--display);
+      font-size:2.2rem;
+      font-weight:400;
+      color: #fff;
+    }
+    .mobile-close {
+      position:absolute; top:1.5rem; right:1.5rem;
+      border:1px solid rgba(255,255,255,0.2);
+      color:#fff; border-radius:50%; width:44px; height:44px;
+      display:flex; align-items:center; justify-content:center;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(4px);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height:100vh;
+      display:flex;
+      align-items:flex-end;
+      background: linear-gradient(180deg, rgba(44,40,34,0.15) 0%, rgba(44,40,34,0.4) 80%), 
+                  radial-gradient(circle at 20% 30%, rgba(123,42,38,0.08) 0%, transparent 60%),
+                  var(--linen-cream);
+      padding-top:8rem;
+      position:relative;
+    }
+    .hero-inner { width:100%; padding-bottom:clamp(3rem,8vw,6rem); position:relative; z-index:2; }
+    .hero h1 {
+      font-size:clamp(2.8rem,8vw,5.6rem);
+      font-weight:400;
+      line-height:1.04;
+      margin-top:1.2rem;
+      max-width:14ch;
+      color: var(--text-dark);
+    }
+    .hero h1 em { font-style:italic; font-weight:500; color: var(--brick-rust); }
+    .hero-sub {
+      margin-top:1.4rem;
+      max-width:40ch;
+      font-size:1.1rem;
+      color: var(--text-soft);
+      font-weight:400;
+    }
+    .hero-actions { display:flex; gap:1rem; margin-top:2.6rem; flex-wrap:wrap; }
+
+    /* ===== SECTIONS ===== */
+    section { position:relative; }
+    .section-pad { padding-block:clamp(4rem,8vw,7rem); }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:clamp(2rem,6vw,5rem);
+      align-items:center;
+    }
+    .about-copy h2 {
+      font-size:clamp(2rem,4.4vw,3.2rem);
+      line-height:1.1;
+      max-width:14ch;
+    }
+    .about-copy h2 em { color:var(--brick-rust); font-style:italic; }
+    .about-copy p {
+      margin-top:1.2rem;
+      font-size:1rem;
+      color:var(--text-soft);
+      max-width:50ch;
+    }
+    .about-stats {
+      display:flex;
+      gap:clamp(1.6rem,4vw,3rem);
+      margin-top:2.2rem;
+      flex-wrap:wrap;
+    }
+    .about-stats div strong {
+      display:block;
+      font-family:var(--display);
+      font-size:2rem;
+      color: var(--olive-moss);
+    }
+    .about-stats div span {
+      font-size:.7rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--text-soft);
+      opacity:.8;
+    }
+    .about-media {
+      position:relative;
+      min-height:300px;
+      background: var(--soft-taupe);
+      border-radius:28px;
+      background-image: radial-gradient(circle at 30% 40%, rgba(123,42,38,0.10) 0%, transparent 60%);
+    }
+    .about-media .float-card {
+      position:absolute;
+      left:-1rem; bottom:-1.2rem;
+      background: rgba(228,223,211,0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius:20px;
+      padding:1.2rem 1.6rem;
+      display:flex;
+      align-items:center;
+      gap:.8rem;
+      max-width:260px;
+      border:1px solid rgba(255,255,255,0.25);
+      box-shadow:var(--shadow-glass);
+    }
+    .about-media .float-card strong {
+      display:block;
+      font-family:var(--display);
+      font-size:.95rem;
+      color:var(--text-dark);
+    }
+    .about-media .float-card span { font-size:.75rem; color:var(--text-soft); }
+    @media (max-width:960px){ .about-grid{ grid-template-columns:1fr; } }
+
+    /* ===== EXPERIENCE ===== */
+    .exp-head { max-width:52ch; }
+    .exp-head h2 {
+      font-size:clamp(2rem,4.4vw,3rem);
+      margin-top:1rem;
+    }
+    .exp-head h2 em { font-style:italic; color:var(--brick-rust); }
+    .exp-grid {
+      margin-top:3rem;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1.6rem;
+    }
+    .exp-card {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border:1px solid rgba(255,255,255,0.3);
+      border-radius:28px;
+      padding:2.2rem 1.8rem;
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+      box-shadow: var(--shadow-glass);
+    }
+    .exp-card:hover {
+      transform:translateY(-6px);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.06);
+      border-color: rgba(123,42,38,0.2);
+    }
+    .exp-card .num {
+      font-family:var(--display);
+      font-style:italic;
+      color:var(--brick-rust);
+      font-size:.9rem;
+      opacity:.6;
+    }
+    .exp-card .ic {
+      width:50px; height:50px;
+      border-radius:50%;
+      background: rgba(123,42,38,0.08);
+      color:var(--brick-rust);
+      display:flex; align-items:center; justify-content:center;
+      margin-top:1rem;
+    }
+    .exp-card h3 { font-size:1.3rem; margin-top:1.2rem; }
+    .exp-card p { margin-top:.6rem; font-size:.95rem; color:var(--text-soft); }
+    @media (max-width:900px){ .exp-grid{ grid-template-columns:1fr; } }
+
+    /* ===== MENU (dark bg with glass) ===== */
+    .menu-section {
+      background: var(--olive-moss);
+      color: #fff;
+    }
+    .menu-head h2 { color:#fff; font-size:clamp(2rem,4.4vw,3.1rem); margin-top:1rem; }
+    .menu-head h2 em { font-style:italic; color: var(--linen-cream); }
+    .menu-head p { color: rgba(255,255,255,0.7); max-width:38ch; }
+
+    .menu-tabs { display:flex; gap:.6rem; margin-top:3rem; flex-wrap:wrap; }
+    .menu-tab {
+      padding:.7rem 1.6rem;
+      border-radius:100px;
+      font-size:.8rem;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border:1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.7);
+      transition: all .3s var(--ease);
+    }
+    .menu-tab.active, .menu-tab:hover {
+      background: rgba(123,42,38,0.5);
+      backdrop-filter: blur(8px);
+      border-color: rgba(255,255,255,0.2);
+      color:#fff;
+    }
+    .menu-panel { display:none; }
+    .menu-panel.active { display:block; animation:fadeUp .5s var(--ease); }
+    @keyframes fadeUp { from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:translateY(0); } }
+
+    .menu-list { display:grid; grid-template-columns:1fr 1fr; gap:0 2.5rem; }
+    .menu-item { padding-block:1.1rem; border-bottom:1px solid rgba(255,255,255,0.08); }
+    .menu-item-row {
+      display:flex; align-items:baseline; gap:.5rem;
+    }
+    .menu-item-row .name {
+      font-family:var(--display);
+      font-size:1.1rem;
+      color:#fff;
+      white-space:nowrap;
+    }
+    .menu-item-row .tag {
+      font-size:.55rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      background: rgba(123,42,38,0.5);
+      backdrop-filter: blur(4px);
+      padding:.2rem .6rem;
+      border-radius:100px;
+      font-weight:700;
+      color:#fff;
+      white-space:nowrap;
+    }
+    .menu-item-row .leader {
+      flex:1; border-bottom:1px dotted rgba(255,255,255,0.2); transform:translateY(-3px); min-width:1rem;
+    }
+    .menu-item-row .price {
+      font-family:var(--display);
+      font-size:1rem;
+      color: var(--linen-cream);
+      white-space:nowrap;
+    }
+    .menu-item p { margin-top:.4rem; font-size:.85rem; color:rgba(255,255,255,0.6); max-width:40ch; }
+    @media (max-width:800px){ .menu-list{ grid-template-columns:1fr; } }
+    .menu-note { margin-top:2.2rem; font-size:.8rem; color:rgba(255,255,255,0.4); font-style:italic; }
+
+    /* ===== GALLERY (no images — placeholder style) ===== */
+    .gallery-head h2 { font-size:clamp(2rem,4.4vw,3rem); margin-top:1rem; }
+    .gallery-head h2 em { font-style:italic; color:var(--brick-rust); }
+    .gallery-grid {
+      margin-top:2.8rem;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      grid-auto-rows:160px;
+      gap:1rem;
+    }
+    .g-item {
+      position:relative;
+      border-radius:24px;
+      background: rgba(163, 147, 132, 0.2);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border:1px solid rgba(255,255,255,0.2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:var(--display);
+      font-style:italic;
+      color: var(--soft-taupe);
+      font-size:.9rem;
+      letter-spacing:.04em;
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    .g-item:hover {
+      transform:scale(1.01);
+      box-shadow: var(--shadow-glass);
+      border-color: rgba(123,42,38,0.2);
+    }
+    .g-item::after {
+      content: attr(data-cap);
+      position:absolute; left:0; right:0; bottom:0; padding:1rem;
+      font-size:.7rem;
+      font-weight:600;
+      letter-spacing:.04em;
+      color: var(--text-dark);
+      background: linear-gradient(0deg, rgba(228,223,211,0.6), transparent);
+      opacity:0; transform:translateY(6px);
+      transition: all .4s var(--ease);
+    }
+    .g-item:hover::after { opacity:1; transform:translateY(0); }
+    .g-span-2 { grid-column:span 2; }
+    .g-row-2 { grid-row:span 2; }
+    @media (max-width:900px){ .gallery-grid{ grid-template-columns:repeat(2,1fr); } }
+
+    /* ===== STORY ===== */
+    .story-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:clamp(2rem,6vw,5rem);
+      align-items:center;
+    }
+    .story-copy h2 { font-size:clamp(2rem,4.6vw,3.3rem); line-height:1.1; margin-top:1rem; }
+    .story-copy h2 em { font-style:italic; color:var(--brick-rust); }
+    .story-copy p { margin-top:1.2rem; font-size:1rem; color:var(--text-soft); max-width:48ch; }
+    .story-quote {
+      margin-top:2rem;
+      padding-left:1.4rem;
+      border-left:2px solid var(--brick-rust);
+      font-family:var(--display);
+      font-style:italic;
+      font-size:1.2rem;
+      color:var(--text-dark);
+    }
+    .story-media {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1rem;
+    }
+    .story-media .placeholder {
+      border-radius:24px;
+      background: rgba(163,147,132,0.15);
+      backdrop-filter: blur(4px);
+      border:1px solid rgba(255,255,255,0.2);
+      height:300px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: var(--soft-taupe);
+      font-family:var(--display);
+      font-style:italic;
+    }
+    @media (max-width:960px){ .story-grid{ grid-template-columns:1fr; } }
+
+    /* ===== TESTIMONIALS ===== */
+    .test-head h2 { font-size:clamp(2rem,4.4vw,3rem); margin-top:1rem; }
+    .test-head h2 em { font-style:italic; color:var(--brick-rust); }
+    .test-track {
+      margin-top:2.8rem;
+      display:flex;
+      gap:1.6rem;
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      padding-bottom:1rem;
+      scrollbar-width:none;
+    }
+    .test-track::-webkit-scrollbar { display:none; }
+    .test-card {
+      flex:0 0 clamp(260px,30vw,380px);
+      scroll-snap-align:start;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius:28px;
+      padding:2rem 1.8rem;
+      border:1px solid rgba(255,255,255,0.2);
+      box-shadow:var(--shadow-glass);
+    }
+    .test-card .quote-mark {
+      font-family:var(--display);
+      font-style:italic;
+      font-size:2.6rem;
+      color:var(--brick-rust);
+      opacity:.4;
+      line-height:.6;
+    }
+    .test-card p.body { margin-top:.6rem; font-size:.95rem; color:var(--text-dark); min-height:100px; }
+    .test-card .who {
+      margin-top:1.4rem;
+      display:flex;
+      align-items:center;
+      gap:.8rem;
+    }
+    .test-card .avatar {
+      width:40px; height:40px;
+      border-radius:50%;
+      background: rgba(123,42,38,0.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:var(--display);
+      font-weight:600;
+      color:var(--brick-rust);
+    }
+    .test-card .who strong { display:block; font-size:.9rem; }
+    .test-card .who span { font-size:.75rem; color:var(--text-soft); }
+
+    /* ===== RESERVATION ===== */
+    .reserve-grid {
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:clamp(2rem,6vw,4rem);
+    }
+    .reserve-copy h2 { font-size:clamp(2rem,4.4vw,3rem); margin-top:1rem; }
+    .reserve-copy h2 em { font-style:italic; color:var(--brick-rust); }
+    .field-row {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1rem;
+      margin-top:1.2rem;
+    }
+    .field { display:flex; flex-direction:column; gap:.4rem; }
+    .field label {
+      font-size:.7rem;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--text-soft);
+    }
+    .field input, .field select, .field textarea {
+      border:1px solid rgba(123,42,38,0.12);
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius:12px;
+      padding:.8rem 1rem;
+      font-family:var(--body);
+      font-size:.9rem;
+      color:var(--text-dark);
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline:none;
+      border-color:var(--brick-rust);
+      box-shadow:0 0 0 3px rgba(123,42,38,0.08);
+    }
+    .reserve-submit { margin-top:1.4rem; width:100%; }
+    .fb-reserve-btn { margin-top:.8rem; width:100%; }
+    .form-note { margin-top:1rem; font-size:.75rem; color:var(--text-soft); text-align:center; }
+    .form-success {
+      display:none;
+      margin-top:1.4rem;
+      background: rgba(123,42,38,0.06);
+      backdrop-filter: blur(4px);
+      border-radius:16px;
+      padding:1.2rem 1.4rem;
+      font-size:.9rem;
+      align-items:center;
+      gap:.8rem;
+    }
+    .form-success.show { display:flex; animation:fadeUp .5s var(--ease); }
+
+    .reserve-side {
+      background: rgba(82,92,68,0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius:28px;
+      padding:2.4rem;
+      border:1px solid rgba(255,255,255,0.15);
+      color:#fff;
+      height:fit-content;
+    }
+    .side-row {
+      display:flex;
+      gap:1rem;
+      align-items:flex-start;
+      margin-bottom:1.6rem;
+    }
+    .side-row .ic {
+      width:40px; height:40px;
+      border-radius:50%;
+      background: rgba(255,255,255,0.06);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:none;
+      color: var(--linen-cream);
+    }
+    .side-row strong { display:block; font-family:var(--display); font-weight:500; font-size:1rem; }
+    .side-row span, .side-row a { display:block; font-size:.85rem; color:rgba(255,255,255,0.7); margin-top:.1rem; }
+    .side-row a:hover { color:var(--linen-cream); }
+    .side-hours { border-top:1px solid rgba(255,255,255,0.08); padding-top:1.2rem; }
+    .side-hours table { width:100%; border-collapse:collapse; font-size:.85rem; }
+    .side-hours td { padding:.3rem 0; color:rgba(255,255,255,0.7); }
+    .side-hours td:last-child { text-align:right; font-weight:600; color:#fff; }
+    @media (max-width:960px){ .reserve-grid{ grid-template-columns:1fr; } .field-row{ grid-template-columns:1fr; } }
+
+    /* ===== LOCATION (map placeholder) ===== */
+    .map-wrap {
+      position:relative;
+      border-radius:28px;
+      overflow:hidden;
+      height:400px;
+      background: rgba(163,147,132,0.15);
+      backdrop-filter: blur(4px);
+      border:1px solid rgba(255,255,255,0.15);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: var(--soft-taupe);
+      font-family:var(--display);
+      font-style:italic;
+    }
+    .map-card {
+      position:absolute;
+      left:2rem;
+      bottom:-1.8rem;
+      max-width:300px;
+      background: rgba(228,223,211,0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius:20px;
+      padding:1.6rem 1.8rem;
+      border:1px solid rgba(255,255,255,0.2);
+      box-shadow:var(--shadow-glass);
+    }
+    .map-card h3 { font-size:1.2rem; margin:.4rem 0; }
+    .map-card p { font-size:.85rem; color:var(--text-soft); }
+    .map-card a.btn { margin-top:1rem; width:100%; }
+    @media (max-width:700px){ .map-card{ position:static; margin-top:1rem; max-width:none; } .map-wrap{ height:320px; } }
+
+    /* ===== INSTAGRAM ===== */
+    .insta { text-align:center; }
+    .insta h2 { font-size:clamp(2rem,5vw,3.2rem); margin-top:1rem; }
+    .insta h2 em { font-style:italic; color:var(--brick-rust); }
+    .insta-grid {
+      margin-top:2.6rem;
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:.8rem;
+    }
+    .insta-grid a {
+      aspect-ratio:1;
+      border-radius:16px;
+      background: rgba(163,147,132,0.12);
+      backdrop-filter: blur(4px);
+      border:1px solid rgba(255,255,255,0.1);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:.7rem;
+      color: var(--soft-taupe);
+      transition: transform .3s var(--ease);
+    }
+    .insta-grid a:hover { transform:scale(1.04); background: rgba(163,147,132,0.2); }
+    @media (max-width:800px){ .insta-grid{ grid-template-columns:repeat(3,1fr); } }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: rgba(44,40,34,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: rgba(255,255,255,0.75);
+      border-top:1px solid rgba(255,255,255,0.04);
+    }
+    .footer-top {
+      padding-block:clamp(3rem,6vw,5rem);
+      display:grid;
+      grid-template-columns:1.4fr 1fr 1fr 1.2fr;
+      gap:2.5rem;
+    }
+    .footer-brand .nav-logo { color:#fff; }
+    .footer-brand p { margin-top:1rem; font-size:.9rem; max-width:30ch; color:rgba(255,255,255,0.6); }
+    .footer-social { display:flex; gap:.7rem; margin-top:1.4rem; }
+    .footer-social a {
+      width:38px; height:38px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,0.12);
+      display:flex; align-items:center; justify-content:center;
+      transition: all .3s var(--ease);
+      color:rgba(255,255,255,0.6);
+    }
+    .footer-social a:hover { background:var(--brick-rust); border-color:var(--brick-rust); color:#fff; }
+    .footer-col h4 {
+      color:#fff;
+      font-size:.7rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      font-weight:700;
+      font-family:var(--body);
+    }
+    .footer-col ul { margin-top:1.2rem; display:flex; flex-direction:column; gap:.7rem; }
+    .footer-col a, .footer-col span { font-size:.85rem; color:rgba(255,255,255,0.6); }
+    .footer-col a:hover { color:var(--linen-cream); }
+    .footer-bottom {
+      border-top:1px solid rgba(255,255,255,0.06);
+      padding-block:1.4rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      flex-wrap:wrap;
+      font-size:.75rem;
+      color:rgba(255,255,255,0.4);
+    }
+    @media (max-width:900px){ .footer-top{ grid-template-columns:1fr 1fr; } }
+    @media (max-width:560px){ .footer-top{ grid-template-columns:1fr; } }
+
+    .to-top {
+      position:fixed; right:1.4rem; bottom:1.4rem; z-index:80;
+      width:44px; height:44px; border-radius:50%;
+      background: rgba(123,42,38,0.5);
+      backdrop-filter: blur(8px);
+      border:1px solid rgba(255,255,255,0.15);
+      color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; pointer-events:none; transform:translateY(10px);
+      transition: all .4s var(--ease);
+    }
+    .to-top.show { opacity:1; pointer-events:auto; transform:translateY(0); }
+
+    /* Ticker */
+    .ticker {
+      background: rgba(82,92,68,0.3);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-top:1px solid rgba(255,255,255,0.06);
+      border-bottom:1px solid rgba(255,255,255,0.06);
+      padding-block:.8rem;
+      overflow:hidden;
+      white-space:nowrap;
+    }
+    .ticker-track {
+      display:inline-flex;
+      animation:ticker 28s linear infinite;
+      gap:2rem;
+    }
+    .ticker-track span {
+      display:inline-flex;
+      align-items:center;
+      font-size:.75rem;
+      font-weight:600;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color: var(--text-dark);
+    }
+    .ticker-track .sep {
+      color:var(--brick-rust);
+      font-size:.5rem;
+      opacity:.5;
+    }
+    @keyframes ticker {
+      from{ transform:translateX(0); }
+      to{ transform:translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav-logo">
+    <span class="mark">C</span>
+    <span class="word">CORDELIA<small>RESTAURANTE · CAFÉ</small></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#story">Story</a>
+    <a href="#location">Location</a>
+  </nav>
+  <div class="nav-cta">
+    <a href="#reserve" class="btn btn-primary">Reservar</a>
+    <button class="nav-burger" id="burgerBtn" aria-label="Menú">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Cerrar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+  </button>
+  <a href="#about">About</a>
+  <a href="#menu">Menu</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#story">Story</a>
+  <a href="#location">Location</a>
+  <a href="#reserve" class="btn btn-primary" style="font-family:var(--body); font-size:.8rem; margin-top:1rem;">Reservar</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero-inner container">
+    <span class="eyebrow">Minatitlán · Veracruz</span>
+    <h1>Donde las mañanas <em>se saborean.</em></h1>
+    <p class="hero-sub">Café de especialidad, brunch y un rincón para quedarse. Abierto de martes a domingo, 8am – 10pm.</p>
+    <div class="hero-actions">
+      <a href="#reserve" class="btn btn-primary">Reservar mesa</a>
+      <a href="#menu" class="btn btn-outline">Ver menú</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TICKER ===== -->
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="section-pad" id="about">
+  <div class="container about-grid">
+    <div class="about-media reveal">
+      <div class="float-card">
+        <span class="ic">⏳</span>
+        <div><strong>Abierto hoy</strong><span>Martes – Domingo · 8am – 10pm</span></div>
+      </div>
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">Nuestra historia</span>
+      <h2>Más que un <em>café.</em></h2>
+      <p>Hace 20 años tuvimos la idea de abrir una cafetería-lunch, pero fue hasta 2021 que retomamos el sueño con pies y cabeza. Cordelia nace como un espacio donde el café, la comida y la familia se encuentran.</p>
+      <p>Hoy somos un restaurante-café en Minatitlán, Ver., con un menú que cambia con las estaciones y una mesa siempre lista para quien busca un momento genuino.</p>
+      <div class="about-stats">
+        <div><strong>8am – 10pm</strong><span>Martes a Domingo</span></div>
+        <div><strong>+4k</strong><span>Comunidad</span></div>
+        <div><strong>2021</strong><span>Reapertura</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section class="section-pad" style="background: rgba(163,147,132,0.08);">
+  <div class="container">
+    <div class="exp-head reveal">
+      <span class="eyebrow">La experiencia</span>
+      <h2>Tres razones para <em>quedarse.</em></h2>
+    </div>
+    <div class="exp-grid reveal-stag">
+      <div class="exp-card reveal" style="--i:0">
+        <span class="num">01</span>
+        <span class="ic">☕</span>
+        <h3>Café &amp; Brunch</h3>
+        <p>Espresso de especialidad, matcha y un menú de brunch que invita a tomarse el tiempo.</p>
+      </div>
+      <div class="exp-card reveal" style="--i:1">
+        <span class="num">02</span>
+        <span class="ic">🍽️</span>
+        <h3>Comida casera</h3>
+        <p>Recetas con alma, ingredientes frescos y un toque que sabe a hogar.</p>
+      </div>
+      <div class="exp-card reveal" style="--i:2">
+        <span class="num">03</span>
+        <span class="ic">🤝</span>
+        <h3>Familia &amp; Comunidad</h3>
+        <p>Un lugar donde las conversaciones fluyen y cada visita se siente como volver a casa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section class="section-pad menu-section" id="menu">
+  <div class="container">
+    <div class="menu-head reveal">
+      <div>
+        <span class="eyebrow">Menú</span>
+        <h2>Hecho para <em>compartir.</em></h2>
+      </div>
+      <p>Platos de temporada, café de origen y postres que se convierten en recuerdo.</p>
+    </div>
+
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" data-tab="coffee">Café &amp; Bebidas</button>
+      <button class="menu-tab" data-tab="brunch">Brunch</button>
+      <button class="menu-tab" data-tab="dessert">Postres</button>
+    </div>
+
+    <div class="menu-panels reveal">
+      <div class="menu-panel active" id="panel-coffee">
+        <div class="menu-list">
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Latte Clásico</span><span class="leader"></span><span class="price">$85</span></div>
+            <p>Espresso, leche vaporizada y un toque de crema.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Espresso</span><span class="leader"></span><span class="price">$65</span></div>
+            <p>Intenso, corto, con carácter.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Americano</span><span class="leader"></span><span class="price">$75</span></div>
+            <p>Suave y brillante, con hielo o caliente.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Matcha Latte</span><span class="tag">Temporada</span><span class="leader"></span><span class="price">$95</span></div>
+            <p>Matcha cremoso, leche de coco o avena.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Capuchino</span><span class="leader"></span><span class="price">$85</span></div>
+            <p>Espresso, leche y espuma de terciopelo.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Soda de Frutas</span><span class="leader"></span><span class="price">$90</span></div>
+            <p>Refrescante, con cítricos y hierbas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-brunch">
+        <div class="menu-list">
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Club de Pollo</span><span class="leader"></span><span class="price">$145</span></div>
+            <p>Pollo, tocino, lechuga, tomate y pan rústico.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Ensalada César</span><span class="leader"></span><span class="price">$135</span></div>
+            <p>Pollo, parmesano, aderezo y crutones.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Fish &amp; Chips</span><span class="leader"></span><span class="price">$160</span></div>
+            <p>Pescado empanizado, papas fritas y salsa tártara.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Nachos Cordelia</span><span class="leader"></span><span class="price">$125</span></div>
+            <p>Totopos, queso, guacamole y pico de gallo.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Pastel de Pollo</span><span class="leader"></span><span class="price">$140</span></div>
+            <p>Hojaldre, relleno de pollo y verduras.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-dessert">
+        <div class="menu-list">
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Tiramisú</span><span class="tag">Favorito</span><span class="leader"></span><span class="price">$115</span></div>
+            <p>Capas de café, crema y cacao.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Cheesecake de Fresa</span><span class="leader"></span><span class="price">$110</span></div>
+            <p>Base crujiente, crema de queso y compota.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Pastel de Zanahoria</span><span class="leader"></span><span class="price">$110</span></div>
+            <p>Nueces, canela y frosting de queso.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Roll de Canela</span><span class="leader"></span><span class="price">$95</span></div>
+            <p>Masa laminada, glaseado de vainilla.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="name">Tarta de Chocolate</span><span class="leader"></span><span class="price">$115</span></div>
+            <p>Ganache oscuro, textura sedosa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="menu-note">Menú de temporada — pregúntanos por las especialidades del día.</p>
+  </div>
+</section>
+
+<!-- ===== GALLERY (sin imágenes, solo placeholders con estilo) ===== -->
+<section class="section-pad" id="gallery">
+  <div class="container">
+    <div class="gallery-head reveal">
+      <div>
+        <span class="eyebrow">Galería</span>
+        <h2>Espacios que <em>inspiran.</em></h2>
+      </div>
+      <p style="max-width:32ch; color:var(--text-soft); font-size:.9rem;">Rincones que cuentan historias.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="g-item g-span-2 g-row-2" data-cap="Ambiente cálido, mesa de madera">🪑 Mesa Cordelia</div>
+      <div class="g-item" data-cap="Café y conversación">☕ Café de especialidad</div>
+      <div class="g-item" data-cap="Barra y detalles">🍽️ Barra abierta</div>
+      <div class="g-item" data-cap="Platillo del día">🥗 Brunch casero</div>
+      <div class="g-item" data-cap="Postre de temporada">🍰 Tarta de frutas</div>
+      <div class="g-item g-span-2" data-cap="Colores Cordelia">🎨 Paleta de tierra</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STORY ===== -->
+<section class="section-pad story" id="story" style="background: rgba(163,147,132,0.06);">
+  <div class="container story-grid">
+    <div class="story-copy reveal">
+      <span class="eyebrow">Filosofía</span>
+      <h2>Café. Familia. <em>Ritmo.</em></h2>
+      <p>Veinte años después, Cordelia sigue siendo ese sueño que empezó en una cocina. El 2021 nos trajo de vuelta a la idea de un lugar donde el café se toma con calma, donde cada platillo tiene memoria y donde cada visita es un reencuentro.</p>
+      <p>No somos solo un restaurante-café: somos un punto de encuentro en Minatitlán, Veracruz.</p>
+      <div class="story-quote">"El tiempo bien acompañado es el mejor ingrediente."</div>
+    </div>
+    <div class="story-media reveal">
+      <div class="placeholder">🍃 Esencia Cordelia</div>
+      <div class="placeholder">☕ Momentos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section-pad">
+  <div class="container">
+    <div class="test-head reveal">
+      <div>
+        <span class="eyebrow">Testimonios</span>
+        <h2>Lo que dicen <em>nuestros comensales.</em></h2>
+      </div>
+    </div>
+    <div class="test-track reveal" id="testTrack">
+      <div class="test-card">
+        <div class="quote-mark">"</div>
+        <p class="body">Cada vez que voy a Cordelia me siento en casa. El café es excelente y el trato, inmejorable.</p>
+        <div class="who"><div class="avatar">A</div><div><strong>Alejandra</strong><span>Minatitlán</span></div></div>
+      </div>
+      <div class="test-card">
+        <div class="quote-mark">"</div>
+        <p class="body">El brunch es increíble, y el ambiente tan acogedor que siempre termino quedándome más tiempo del planeado.</p>
+        <div class="who"><div class="avatar">L</div><div><strong>Luis</strong><span>Visitante frecuente</span></div></div>
+      </div>
+      <div class="test-card">
+        <div class="quote-mark">"</div>
+        <p class="body">Los postres son una experiencia aparte. La tarta de zanahoria es la mejor que he probado.</p>
+        <div class="who"><div class="avatar">M</div><div><strong>María</strong><span>Amante del dulce</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESERVATION ===== -->
+<section class="section-pad reserve" id="reserve" style="background: rgba(228,223,211,0.3);">
+  <div class="container reserve-grid">
+    <div class="reserve-copy reveal">
+      <span class="eyebrow">Reservaciones</span>
+      <h2>Aparta tu <em>mesa.</em></h2>
+      <p>Déjanos saber que vienes y tendremos tu lugar listo. Confirmamos por WhatsApp o Facebook Messenger.</p>
+
+      <form class="reserve-form" id="reserveForm">
+        <div class="field-row">
+          <div class="field"><label for="rName">Nombre</label><input id="rName" required type="text" placeholder="Tu nombre"></div>
+          <div class="field"><label for="rPhone">Teléfono</label><input id="rPhone" required type="tel" placeholder="+52 922 ..."></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="rDate">Fecha</label><input id="rDate" required type="date"></div>
+          <div class="field"><label for="rTime">Hora</label><input id="rTime" required type="time"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="rGuests">Comensales</label>
+            <select id="rGuests">
+              <option>1 persona</option><option selected>2 personas</option><option>3 personas</option><option>4 personas</option><option>5+ personas</option>
+            </select>
+          </div>
+          <div class="field"><label for="rPurpose">Ocasión</label>
+            <select id="rPurpose"><option>Desayuno / Café</option><option>Almuerzo</option><option>Reunión familiar</option><option>Evento especial</option></select>
+          </div>
+        </div>
+        <div class="field" style="margin-top:1rem;"><label for="rNote">Nota (opcional)</label><textarea id="rNote" rows="3" placeholder="Algo que debamos saber..."></textarea></div>
+
+        <button type="submit" class="btn btn-primary reserve-submit">Confirmar reservación</button>
+        
+        <a href="#" id="fbMessengerBtn" target="_blank" class="btn btn-facebook fb-reserve-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.477 2 12c0 2.5 1.09 4.759 2.835 6.318L4.5 20.5l2.427-.923A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm1.5 13.5l-2.5-2.5-4.5 2.5 5-5 2.5 2.5 4.5-2.5-5 5z"/></svg>
+          Enviar por WhatsApp
+        </a>
+
+        <p class="form-note">Te confirmamos por WhatsApp o Messenger en pocas horas.</p>
+
+        <div class="form-success" id="formSuccess">
+          <span>✓</span>
+          <span>¡Gracias! Hemos recibido tu solicitud — te confirmamos en breve por WhatsApp.</span>
+        </div>
+      </form>
+    </div>
+
+    <aside class="reserve-side reveal">
+      <div class="side-row">
+        <span class="ic">📞</span>
+        <div><strong>WhatsApp</strong><a href="tel:+529221952708">+52 922 195 2708</a></div>
+      </div>
+      <div class="side-row">
+        <span class="ic">✉️</span>
+        <div><strong>Correo</strong><a href="mailto:cordeliabistrocafe@gmail.com">cordeliabistrocafe@gmail.com</a></div>
+      </div>
+      <div class="side-row">
+        <span class="ic">📍</span>
+        <div><strong>Dirección</strong><span>Minatitlán, Veracruz</span></div>
+      </div>
+      <div class="side-hours">
+        <table>
+          <tr><td>Martes – Domingo</td><td>8:00 am – 10:00 pm</td></tr>
+          <tr><td>Lunes</td><td>Cerrado</td></tr>
+        </table>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== LOCATION ===== -->
+<section class="section-pad" id="location" style="background: rgba(163,147,132,0.05); padding-bottom:7rem;">
+  <div class="container">
+    <div class="gallery-head reveal">
+      <div>
+        <span class="eyebrow">Ubicación</span>
+        <h2>Ven a <em>Minatitlán.</em></h2>
+      </div>
+    </div>
+    <div class="map-wrap reveal" style="margin-top:2.4rem;">
+      <span style="font-size:1.2rem;">📍 Minatitlán, Ver. — Cordelia Restaurante Café</span>
+      <div class="map-card">
+        <span class="eyebrow">Dirección</span>
+        <h3>Cordelia</h3>
+        <p>Minatitlán, Veracruz<br>Martes – Domingo · 8am – 10pm</p>
+        <a class="btn btn-dark" href="https://wa.me/529221952708" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INSTAGRAM ===== -->
+<section class="section-pad insta" style="background: rgba(228,223,211,0.2);">
+  <div class="container">
+    <span class="eyebrow">Síguenos</span>
+    <h2>@cordeliaminamx</h2>
+    <p>Menús del día, eventos y la vida detrás de la barra — todo en Instagram.</p>
+    <div class="insta-grid reveal">
+      <a href="https://instagram.com/cordeliaminamx" target="_blank" rel="noopener">📸</a>
+      <a href="https://instagram.com/cordeliaminamx" target="_blank" rel="noopener">☕</a>
+      <a href="https://instagram.com/cordeliaminamx" target="_blank" rel="noopener">🍽️</a>
+      <a href="https://instagram.com/cordeliaminamx" target="_blank" rel="noopener">🎂</a>
+      <a href="https://instagram.com/cordeliaminamx" target="_blank" rel="noopener">🥗</a>
+      <a href="https://instagram.com/cordeliaminamx" target="_blank" rel="noopener">✨</a>
+    </div>
+    <div class="insta-cta" style="margin-top:2rem;">
+      <a class="btn btn-outline" href="https://instagram.com/cordeliaminamx" target="_blank" rel="noopener">Seguir en Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a href="#top" class="nav-logo">
+        <span class="mark">C</span>
+        <span class="word">CORDELIA<small>RESTAURANTE · CAFÉ</small></span>
+      </a>
+      <p>Un espacio para el café, la comida y la familia en Minatitlán, Veracruz. Abierto de martes a domingo, 8am – 10pm.</p>
+      <div class="footer-social">
+        <a href="https://facebook.com/cordeliaminamx" target="_blank" rel="noopener">f</a>
+        <a href="https://instagram.com/cordeliaminamx" target="_blank" rel="noopener">ig</a>
+        <a href="https://wa.me/529221952708" target="_blank" rel="noopener">📱</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explora</h4>
+      <ul>
+        <li><a href="#about">Nosotros</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#gallery">Galería</a></li>
+        <li><a href="#story">Historia</a></li>
+        <li><a href="#reserve">Reservaciones</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="tel:+529221952708">+52 922 195 2708</a></li>
+        <li><a href="mailto:cordeliabistrocafe@gmail.com">cordeliabistrocafe@gmail.com</a></li>
+        <li><span>Minatitlán, Ver.</span></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Horario</h4>
+      <ul>
+        <li><span>Martes – Domingo</span></li>
+        <li><span>8:00 am – 10:00 pm</span></li>
+        <li><span>Lunes cerrado</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> Cordelia Restaurante Café.</span>
+    <span>Hecho con café y familia.</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Arriba">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---- NAV ---- */
+  const nav = document.getElementById('nav');
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    toTop.classList.toggle('show', window.scrollY > 700);
+  });
+  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  /* ---- MOBILE ---- */
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  burger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  /* ---- REVEAL ---- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---- TICKER ---- */
+  const tickerItems = ['Martes – Domingo · 8am – 10pm', 'Minatitlán, Ver.', 'Café · Brunch · Familia', '+52 922 195 2708', '@cordeliaminamx'];
+  const track = document.getElementById('tickerTrack');
+  function buildTicker() {
+    track.innerHTML = '';
+    for (let loop = 0; loop < 3; loop++) {
+      tickerItems.forEach((item, index) => {
+        const span = document.createElement('span');
+        span.textContent = item;
+        track.appendChild(span);
+        if (index < tickerItems.length - 1) {
+          const sep = document.createElement('span');
+          sep.textContent = '◆';
+          sep.className = 'sep';
+          track.appendChild(sep);
+        }
+      });
+      if (loop < 2) {
+        const sep = document.createElement('span');
+        sep.textContent = '◆';
+        sep.className = 'sep';
+        track.appendChild(sep);
+      }
+    }
+  }
+  buildTicker();
+
+  /* ---- MENU TABS ---- */
+  const tabs = document.querySelectorAll('.menu-tab');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* ---- RESERVATION FORM + WHATSAPP ---- */
+  const form = document.getElementById('reserveForm');
+  const success = document.getElementById('formSuccess');
+  const fbBtn = document.getElementById('fbMessengerBtn');
+  const PHONE = '529221952708';
+
+  function buildWhatsAppMessage() {
+    const name = document.getElementById('rName').value.trim() || 'Comensal';
+    const phone = document.getElementById('rPhone').value.trim() || 'No proporcionado';
+    const date = document.getElementById('rDate').value || 'No especificada';
+    const time = document.getElementById('rTime').value || 'No especificada';
+    const guests = document.getElementById('rGuests').value || 'No especificado';
+    const purpose = document.getElementById('rPurpose').value || 'No especificado';
+    const note = document.getElementById('rNote').value.trim() || 'Sin notas adicionales';
+    return `Hola, me gustaría hacer una reservación en Cordelia:
+
+Nombre: ${name}
+Teléfono: ${phone}
+Fecha: ${date}
+Hora: ${time}
+Comensales: ${guests}
+Ocasión: ${purpose}
+Nota: ${note}
+
+Por favor confirmen mi reservación. ¡Gracias! 🙏`;
+  }
+
+  function updateWhatsAppLink() {
+    const msg = encodeURIComponent(buildWhatsAppMessage());
+    fbBtn.href = `https://wa.me/${PHONE}?text=${msg}`;
+  }
+
+  form.querySelectorAll('input, select, textarea').forEach(field => {
+    field.addEventListener('input', updateWhatsAppLink);
+    field.addEventListener('change', updateWhatsAppLink);
+  });
+  updateWhatsAppLink();
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    success.classList.add('show');
+    form.querySelector('.reserve-submit').style.display = 'none';
+    success.scrollIntoView({behavior:'smooth', block:'center'});
+    updateWhatsAppLink();
+    setTimeout(() => {
+      window.open(fbBtn.href, '_blank');
+    }, 400);
+  });
+
+  fbBtn.addEventListener('click', function(e) {
+    updateWhatsAppLink();
+  });
+</script>
+</body>
+</html>
